@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iLLuma</title>
+<meta name="claude:search" content="Site institucional de página única de uma plataforma de apoio ao professor para avaliação diagnóstica e intervenção em Matemática. O visitante conhece o gap de aprendizagem (dados Saeb), o que a plataforma faz, a gestão do aluno à rede, um painel vivo animado e as ofertas Light, Gold e Master, além da matriz processual, os cinco momentos do diagnóstico à intervenção e as trilhas, com itens que abrem ao clicar. Visual claro em off-white e cinza com amarelo, efeitos de vidro, paralaxe e títulos animados, raios geométricos, mascote vagalume, retrato de professora e telas do aplicativo com raios geométricos e fotos de professores. Landing page, one-page de EdTech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  institucional e calmo, para redes de ensino e parceiros; o professor no centro
+   IDEA   a peça da campanha iLLuma: raios que partem de um ponto e se abrem em caminhos
+   PICTURE raios amarelos gigantes com o professor à frente; os raios acendem a cada momento do percurso
+   COLOUR off-white #f2f1ec, preto, amarelo #fab62d como luz, cinza #eaeaeb nos cards
+   TYPE   Poppins: linha leve + linha em negrito, como no manual
+   LAYOUT abertura com texto à esquerda e raios à direita; no celular, texto, imagem, botão */
+:root{color-scheme:light;--bg:#f2f1ec;--ink:#000;--soft:#eaeaeb;--mute:#4a4a4a;--line:#d9d8d2;--card:#fff;--y:#f7b52e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+[x-cloak]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,68px);font-weight:300}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:300}
+h1 b,h2 b{font-weight:700;display:block}
+h1 b{font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.dark{background:#eaeaeb;--soft:#fff}
+.alt{background:#eaeaeb;--soft:#fff}
+.yel{background:var(--y);--mute:#2b2207;--line:rgba(0,0,0,.18)}
+.yel .res span{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.7)}
+html.tone body{transition:background-color .7s ease}
+html.tone .band{background:transparent}
+html.tone .yel{position:relative;isolation:isolate}
+html.tone .yel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--y);opacity:0;transition:opacity .7s ease}
+html.tone .yel.lit::before{opacity:1}
+.w{display:inline-block;will-change:transform}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--y);color:#000;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn{transition:background-color .3s ease,color .3s ease}
+.btn:hover{background:#000;color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost:hover{background:#000;color:#fff;box-shadow:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.ray{fill:var(--y)}
+svg.ray{flex:none;aspect-ratio:1/1}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(242,241,236,.62);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.6)}
+.nav{display:flex;align-items:center;gap:24px;height:68px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;flex:none;text-decoration:none}
+.logo img{height:36px;width:auto;max-width:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--mute);font-weight:600}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* abertura */
+.band.top{padding-top:clamp(12px,2vw,28px);padding-bottom:clamp(40px,5vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .txt{padding-bottom:0}
+.hero h1{margin-bottom:24px}
+.tag{font-size:15px;color:var(--mute);margin-bottom:28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:36px}
+.hart{position:relative;align-self:center;display:grid;place-items:center}
+.hart{perspective:900px}
+.glow{position:absolute;width:82%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,rgba(247,181,46,.38) 0,rgba(247,181,46,.12) 40%,rgba(247,181,46,0) 70%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+.hray{position:absolute;width:88%;max-width:600px;aspect-ratio:1/1;fill:#000;right:0;bottom:2%}
+.masc{position:relative;width:min(100%,560px);height:auto;transform-style:preserve-3d;will-change:transform}
+@media(min-width:761px){.masc{left:-8%}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+.art{position:relative;aspect-ratio:1/1;align-self:end}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art img{position:absolute;left:8%;bottom:0;height:88%;width:auto;max-width:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
+
+/* problema */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.quote{font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:300;letter-spacing:-.01em;margin:0}
+.quote b{font-weight:600}
+.pb-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.pb-big{margin:6px 0 0;max-width:34ch;font-size:clamp(19px,1.9vw,24px);line-height:1.45;font-weight:300;color:#2a2a2a}
+.pb-big b{font-weight:500;color:#000}
+.pb-q{margin:clamp(40px,6vw,72px) 0 20px;font-size:18px;font-weight:600;max-width:none}
+.pb-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pb-card{background:var(--y);color:#000;border-radius:14px;padding:28px 26px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;cursor:default;transition:background-color .35s ease,color .35s ease,transform .35s ease}
+.pb-ic{width:44px;height:44px;fill:#000;flex:none;transition:fill .35s ease}
+.pb-card h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.pb-card p{margin:0;font-size:16px;line-height:1.45}
+.pb-card:hover{background:#000;color:#fff;transform:translateY(-6px)}
+.pb-card:hover .pb-ic{fill:var(--y)}
+.pb-foot{text-align:center;margin:clamp(32px,4vw,48px) auto 0;max-width:820px}
+@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.pb-foot p{margin:0;font-size:clamp(20px,2.2vw,28px);line-height:1.4;font-weight:300;max-width:none}
+.pb-foot b{font-weight:600}
+@media(max-width:980px){.pb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-head{grid-template-columns:1fr}}
+@media(max-width:520px){.pb-cards{grid-template-columns:1fr}.pb-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.pb-card{transition:none}.pb-card:hover{transform:none}}
+
+/* docente */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.prof{width:100%;max-width:560px;height:auto}
+.fact{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:8px;padding:20px 22px;margin-top:28px}
+.fact svg{width:28px;height:28px;margin-top:4px}
+.fact p{margin:0;font-size:15px;color:var(--mute)}
+.fact b{color:var(--ink)}
+
+/* matriz */
+.mx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.mx-head .lead{margin:6px 0 0}
+.mx-intro{max-width:78ch;margin:clamp(36px,5vw,56px) 0 28px;color:var(--mute)}
+.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:p}
+.pillars li{position:relative;overflow:hidden;background:#000;color:#f2f1ec;border-radius:16px;padding:32px 28px 36px;display:flex;flex-direction:column;transition:background-color .35s ease,color .35s ease,transform .35s ease}
+.pillars li::after{content:"";position:absolute;left:28px;right:28px;bottom:0;height:4px;background:var(--y);transform:scaleX(.18);transform-origin:left;transition:transform .5s ease}
+.pillars li:hover{background:var(--y);color:#000;transform:translateY(-6px)}
+.pillars li:hover::after{transform:scaleX(1);background:#000}
+.pn{position:absolute;right:22px;top:6px;font-size:120px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(247,181,46,.55);transition:-webkit-text-stroke-color .35s}
+.pillars li:hover .pn{-webkit-text-stroke-color:rgba(0,0,0,.35)}
+.pi{width:40px;height:40px;fill:var(--y);flex:none;transition:fill .35s}
+.pillars li:hover .pi{fill:#000}
+.pillars h3{font-size:26px;font-weight:700;margin:64px 0 10px}
+.pillars p{margin:0;font-size:15px;line-height:1.55;opacity:.85}
+.mx-commit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.mx-commit img{width:100%;max-width:460px;height:auto}
+.mx-commit .quote{margin-bottom:20px}
+.mx-commit .quote+p{color:var(--mute);margin:0}
+@media(max-width:860px){.mx-head,.mx-commit,.pillars{grid-template-columns:1fr}.pillars li{min-height:0}.pillars h3{margin-top:40px}.mx-commit img{justify-self:center;max-width:340px}}
+@media(prefers-reduced-motion:reduce){.pillars li,.pillars li::after{transition:none}.pillars li:hover{transform:none}}
+
+/* diferencial: questão */
+.quiz{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 var(--line);border-radius:8px;padding:clamp(22px,3vw,36px)}
+.quiz .q{font-size:20px;font-weight:500;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{font:inherit;font-size:18px;font-weight:600;min-height:56px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;padding:0 18px;display:flex;gap:12px;align-items:center}
+.opts button i{font-style:normal;color:var(--mute);font-size:14px;font-weight:500;width:20px}
+.opts button:hover{border-color:#999}
+.opts button[aria-pressed=true]{border-color:var(--y);background:#fff6e2}
+.hyp{margin-top:18px;border-left:3px solid var(--y);padding:4px 0 4px 18px;min-height:132px}
+.hyp h3{font-size:16px;color:#000;margin-bottom:6px}
+.hyp p{font-size:15px;color:var(--mute);margin:0 0 6px}
+.hyp .trl{color:var(--ink);font-weight:500}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* percurso */
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:x}
+.steps li{position:relative;display:flex;flex-direction:column;gap:16px}
+.steps span{position:relative;z-index:1;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--y);font-weight:700;font-size:18px;flex:none}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:52px;right:-16px;top:25px;height:2px;background:#d9d8d2}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:0}.steps li{flex-direction:row;padding-bottom:28px}.steps li:not(:last-child)::before{left:25px;right:auto;top:52px;bottom:0;width:2px;height:auto}}
+
+/* trilhas */
+.res{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.res span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;background:var(--bg)}
+.acc details{border-top:1px solid var(--line)}
+.acc details:last-of-type{border-bottom:1px solid var(--line)}
+.acc+.note{margin-top:20px}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-size:18px;font-weight:500}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--y);color:#000;font-size:20px;font-weight:500;transition:background-color .3s,color .3s}
+.acc summary:hover::after{background:#000;color:var(--y)}
+.acc details[open] summary::after{content:"–"}
+.acc details p{color:var(--mute);font-size:15px;padding-bottom:18px;margin:0}
+
+/* diferenciais */
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:44px;background:var(--line);border:2px solid var(--line)}
+@media(max-width:860px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid6{grid-template-columns:1fr}}
+.grid6 div{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);padding:28px 26px}
+.grid6 svg{width:30px;height:30px;margin-bottom:16px}
+.grid6 p{color:var(--mute);font-size:15px;margin:8px 0 0}
+
+/* fechamento */
+.close{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+@media(max-width:760px){.close{grid-template-columns:1fr}}
+.mwrap{position:relative;z-index:2;justify-self:center;will-change:transform;width:min(100%,320px);display:grid;place-items:center}
+.closeimg{position:relative;width:100%;height:auto}
+.mglow{position:absolute;width:90%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,rgba(247,181,46,.5) 0,rgba(247,181,46,0) 68%)}
+.btn.big{min-height:58px;padding:0 30px;font-size:18px}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(247,181,46,.7);animation:wpulse 2s ease-out infinite}
+@keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(247,181,46,.7)}100%{box-shadow:0 0 0 18px rgba(247,181,46,0)}}
+@media(prefers-reduced-motion:reduce){.mglow,.pulse::after{animation:none}}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.sig{font-size:13px;line-height:1.3;color:var(--mute)}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;height:60px;min-width:60px;padding:0 16px;border-radius:999px;background:var(--y);color:#000;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:wpulse 2.2s ease-out infinite}
+.flabel{max-width:0;overflow:hidden;white-space:nowrap;font-weight:600;font-size:15px;transition:max-width .5s ease}
+.float.on .flabel{max-width:180px}
+.float:hover{color:var(--y)}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+.float svg{width:28px;height:28px;transition:fill .3s}
+.float{transition:background-color .3s}
+.float:hover{background:#000}
+.float:hover svg{fill:var(--y)}
+
+/* ===== v5: apresentação comercial ===== */
+.eb{font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--mute);margin:0}
+.src{font-size:12.5px;color:var(--mute);margin:16px 0 0;max-width:none;line-height:1.5}
+
+/* gap Saeb */
+.gap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(16px,2vw,24px);margin-top:clamp(36px,5vw,56px);align-items:stretch}
+.gap-t{background:#fff;border-radius:16px;padding:clamp(18px,2.6vw,30px)}
+.gap-hd,.gap-r{display:grid;grid-template-columns:140px 70px minmax(0,1fr) 76px 78px;gap:14px;align-items:center}
+.gap-g{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding:14px 0}
+.gap-g>div{display:grid;gap:12px}
+.gap-top{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}
+.gap-hd{align-items:end;font-size:10.5px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mute);padding-bottom:10px}
+.gap-hd span:nth-child(n+4),.gap-r>:nth-child(n+4){text-align:right}
+.et b{display:block;font-size:20px;line-height:1.1}
+.et small{display:block;font-size:12.5px;line-height:1.3;color:var(--mute)}
+.gap-r .d{font-size:15px}
+.gap-r .a{font-size:14px;color:var(--mute)}
+.gap-r .g{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.gap-r .c{font-size:14px;color:var(--mute)}
+.gap-r .c.hot{color:#000;font-weight:700}
+.bar{display:flex;height:20px;background:#f2f1ec}
+.bar i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar i:nth-child(1){background:#d4d4d6}.bar i:nth-child(2){background:var(--y)}.bar i:nth-child(3){background:#000}
+.gap.on .bar i{width:var(--w)}
+.gap-leg{display:flex;gap:18px;justify-content:center;font-size:12.5px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.gap-leg span{display:inline-flex;align-items:center;gap:6px}
+.gap-leg i{width:12px;height:12px;display:inline-block}
+.gap-hl{background:#000;color:#fff;border-radius:16px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.gap-hl svg{width:48px;height:48px;fill:var(--y)}
+.gap-n{font-size:clamp(64px,7vw,100px);font-weight:700;color:var(--y);line-height:1;letter-spacing:-.03em}
+.gap-hl p{margin:0;font-size:17px;line-height:1.45}
+.gap-hl p b{color:var(--y)}
+.pb-2{margin-top:clamp(56px,8vw,100px)}
+.pb-2 h3{font-size:clamp(26px,2.8vw,38px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.pb-2 h3 b{display:block;font-weight:700}
+@media(max-width:980px){.gap{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .gap-hd{display:none}.gap-top{display:none}
+  .gap-g{grid-template-columns:1fr}
+  .gap-r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d g" "b b";row-gap:6px}
+  .gap-r .d{grid-area:d}.gap-r .g{grid-area:g}.gap-r .bar{grid-area:b}.gap-r .a,.gap-r .c{display:none}
+}
+
+/* o que a iLLuma faz */
+.fz-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:clamp(36px,5vw,56px)}
+.fz-c{position:relative;background:#fff;border-radius:16px;padding:28px 26px 30px;transition:background-color .35s,color .35s,transform .35s}
+.fz-c .n{display:grid;place-items:center;width:44px;height:44px;background:var(--y);color:#000;font-weight:700;border-radius:8px;margin-bottom:22px}
+.fz-c h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.fz-c p{margin:0;font-size:15.5px;color:var(--mute)}
+.fz-c.k{background:#000;color:#fff}.fz-c.k h3{color:var(--y)}.fz-c.k p{color:#cfcfcf}
+.fz-c:hover{transform:translateY(-6px)}
+.fz-c:not(:last-child)::after{content:"";position:absolute;right:-42px;top:50%;width:28px;height:2px;background:#000}
+.fz-c:not(:last-child)::before{content:"";position:absolute;right:-44px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid #000;border-right:0}
+.fz-loop{position:relative;height:44px;margin:0 calc((100% - 112px)/6);border:2px solid #000;border-top:0}
+.fz-loop::before{content:"";position:absolute;left:-8px;top:-10px;border:7px solid transparent;border-bottom:9px solid #000;border-top:0}
+.fz-loop span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--bg);padding:0 14px;font-size:15px;white-space:nowrap}
+.fz-loop span b{font-weight:700}
+.fz-cy{margin-top:clamp(48px,6vw,72px)}
+.fz-cyh{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.fz-leg{display:flex;gap:16px;font-size:13px;color:var(--mute)}
+.fz-leg span{display:inline-flex;gap:6px;align-items:center}.fz-leg i{width:12px;height:12px;display:inline-block}
+.fz-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fz-bars div{display:grid;gap:8px;font-weight:700;font-size:14px}
+.fz-bars .tr{display:flex;height:34px;background:#e6e5df;overflow:hidden}
+.fz-bars .tr i{display:block;height:100%;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.fz-bars .tr i:first-child{width:22%;background:#000}.fz-bars .tr i:last-child{flex:1;background:var(--y)}
+.fz-cy.on .tr i{transform:scaleX(1)}
+.fz-foot{margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);font-weight:300;max-width:none}
+.fz-foot b{font-weight:600}
+@media(max-width:860px){
+  .fz-flow{grid-template-columns:1fr;gap:34px}
+  .fz-c:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;width:2px;height:16px}
+  .fz-c:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-30px;border:6px solid transparent;border-top:8px solid #000;border-bottom:0}
+  .fz-loop{border:0;height:auto;margin:22px 0 0;text-align:center}.fz-loop::before{display:none}
+  .fz-loop span{position:static;transform:none;display:inline-block;background:none;white-space:normal}
+  .fz-loop span::before{content:"↻ "}
+  .fz-bars{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* papéis do professor */
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:28px 0 0}
+.roles>div{display:flex;gap:14px;align-items:flex-start}
+.roles svg{width:30px;height:30px;flex:none;margin-top:4px}
+.roles h3{font-size:21px;font-weight:700;margin-bottom:2px}
+.roles p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:520px){.roles{grid-template-columns:1fr}}
+.motto{font-size:clamp(20px,2vw,26px);font-weight:300;margin:0 0 18px;letter-spacing:-.01em}
+.motto b{font-weight:700;background:linear-gradient(transparent 62%,rgba(247,181,46,.55) 62%)}
+
+/* gestão */
+.gs{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gs-txt{min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.gs-txt h3{font-size:clamp(30px,3.2vw,44px);font-weight:700;letter-spacing:-.02em;margin:10px 0 16px}
+.gs-txt p{font-size:clamp(17px,1.4vw,19px);color:#2a2a2a;margin:0}
+.gs-txt .in{transition:opacity .35s,transform .35s}
+.gs-txt .in.out{opacity:0;transform:translateY(10px)}
+.gs-stage{position:relative;background:#fff;border-radius:18px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}
+.gs-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.gs-crumb{position:absolute;left:14px;top:14px;z-index:1;font-size:13px;font-weight:500;background:rgba(242,241,236,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px}
+.gs-crumb b{font-weight:700}
+.gs-leg{position:absolute;right:14px;bottom:12px;z-index:1;display:flex;gap:12px;font-size:12px;color:var(--mute);background:rgba(255,255,255,.85);border-radius:999px;padding:5px 12px}
+.gs-leg span{display:inline-flex;align-items:center;gap:5px}.gs-leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.gs svg .sc,.gs svg .cl,.gs svg circle.d{transition:opacity .6s ease}
+.gs svg .dim{opacity:.14}
+.gs-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-top:8px}
+.gs-step{font:inherit;text-align:left;border:0;cursor:pointer;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;color:#000;transition:transform .35s ease,box-shadow .35s ease}
+.gs-step:nth-child(1){height:96px;background:#e2e2e3}
+.gs-step:nth-child(2){height:126px;background:#cfcfd1}
+.gs-step:nth-child(3){height:156px;background:#000;color:#fff}
+.gs-step:nth-child(4){height:186px;background:var(--y)}
+.gs-step small{font-size:10.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;opacity:.7}
+.gs-step b{font-size:clamp(15px,1.5vw,20px);font-weight:700;line-height:1.15}
+.gs-step::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+.gs-step:hover{transform:translateY(-4px)}
+.gs-step[aria-selected=true]{transform:translateY(-10px);box-shadow:0 18px 34px -12px rgba(0,0,0,.35)}
+.gs-step[aria-selected=true]::after{transform:scaleX(1)}
+.gs.auto .gs-step[aria-selected=true]::after{animation:gsbar 6s linear forwards}
+@keyframes gsbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:860px){.gs{grid-template-columns:1fr}.gs-txt{min-height:0;order:2}.gs-stage{order:1}.gs-steps{order:3}
+  .gs-step{padding:12px}.gs-step:nth-child(1){height:72px}.gs-step:nth-child(2){height:88px}.gs-step:nth-child(3){height:104px}.gs-step:nth-child(4){height:120px}
+  .gs-step small{font-size:9px;letter-spacing:.08em}.gs-step b{font-size:13px}}
+@media(max-width:520px){.gs-step b{display:none}.gs-step{justify-content:flex-end}}
+
+/* painel vivo */
+.mon{position:relative;max-width:1140px;margin:clamp(40px,5vw,64px) auto 0;perspective:1600px}
+.mon-frame{background:#0e0e0e;border-radius:22px;padding:clamp(7px,1.1vw,14px);box-shadow:0 50px 90px -40px rgba(0,0,0,.55),inset 0 0 0 1px #2c2c2c;transform-origin:50% 100%;will-change:transform}
+.mon-screen{position:relative;background:#e9e9ea;border-radius:10px;overflow:hidden}
+.mon-neck{width:16%;height:clamp(28px,5vw,64px);margin:0 auto;background:linear-gradient(90deg,#b8b8ba,#d9d9db 50%,#b8b8ba);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.mon-base{width:34%;height:10px;margin:0 auto;border-radius:6px 6px 10px 10px;background:linear-gradient(#d9d9db,#a9a9ab)}
+.db-top{background:#000;color:#fff;display:flex;align-items:center;gap:16px;padding:12px 18px}
+.db-top img{height:20px;width:auto}
+.db-top .t{font-size:14px}
+.db-chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.db-chips span{background:#2b2b2b;border-radius:6px;padding:5px 10px;font-size:12px;white-space:nowrap}
+.db-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--y);white-space:nowrap}
+.db-live i{width:8px;height:8px;border-radius:50%;background:var(--y);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.db-body{padding:clamp(10px,1.4vw,18px);display:grid;gap:clamp(10px,1.2vw,16px)}
+.db-kpis,.db-charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.db-charts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi,.chart{background:#fff;border-radius:6px;padding:14px 16px}
+.kpi small{display:block;font-size:12.5px;line-height:1.35;color:#555}
+.kpi .v{flex-wrap:wrap;row-gap:2px}
+.kpi .v{display:flex;align-items:center;gap:12px;margin-top:4px}
+.kpi strong{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:11px;line-height:1.3;color:#555}
+.kpi em.up{color:#8a5a00;font-weight:700}
+.chart h4{font-size:13.5px;font-weight:700;margin:0 0 10px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ln-grid line{stroke:#e3e3e3;stroke-width:1}
+.ln-ax text,.ln-lab{font:600 9px Poppins,sans-serif;fill:#333}
+.ln-lab{font-weight:700;font-size:10px;text-anchor:middle;transition:opacity .4s}
+.ln-path{fill:none;stroke:var(--y);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1)}
+.ln-pt{fill:var(--y);stroke:#e09b12;stroke-width:1;transition:opacity .4s,r .3s}
+.ln-pt:hover{r:6}
+.hb{display:grid;gap:9px;margin-top:6px}
+.hb div{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:center;font-size:11px;font-weight:600}
+.hb .tr{display:flex;align-items:center;gap:8px}
+.hb .tr i{display:block;height:18px;background:#1a1a1a;width:0;transition:width 1s cubic-bezier(.3,.7,.2,1);flex:none}
+.hb .tr i:hover{background:#000;outline:2px solid var(--y)}
+.hb .tr b{font-size:11.5px}
+.hm{display:grid;grid-template-columns:34px repeat(6,minmax(0,1fr));gap:5px;font-size:10.5px;align-items:center}
+.hm span{text-align:center;color:#555;font-weight:500}
+.hm span.r{text-align:left;color:#222}
+.hm i{display:block;aspect-ratio:1.5/1;background:#d4d4d6;transition:background-color .6s ease,transform .3s}
+.hm i:hover{transform:scale(1.12)}
+.hm i[data-s="1"]{background:var(--y)}.hm i[data-s="2"]{background:#000}
+.hm-leg{display:flex;gap:12px;font-size:10.5px;color:#444;margin-top:10px}.hm-leg span{display:inline-flex;gap:5px;align-items:center}.hm-leg i{width:10px;height:10px;display:inline-block}
+.db-tip{position:absolute;z-index:3;pointer-events:none;background:#000;color:#fff;font-size:12px;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;transform:translate(-50%,-120%);transition:opacity .15s}
+.db-tip.on{opacity:1}
+.pv-ctl{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pv-ctl>span{font-size:14px;color:var(--mute);margin-right:4px}
+.pv-play{width:44px;height:44px;border-radius:50%;border:0;background:#000;color:var(--y);display:grid;place-items:center;cursor:pointer;transition:background-color .3s,color .3s}
+.pv-play:hover{background:var(--y);color:#000}
+.pv-steps{display:flex;gap:6px;background:#fff;border-radius:999px;padding:5px}
+.pv-steps button{font:inherit;font-weight:600;font-size:14px;border:0;min-width:40px;height:36px;padding:0 12px;border-radius:999px;background:none;cursor:pointer;color:#000;transition:background-color .3s,color .3s}
+.pv-steps button:hover{background:#eaeaeb}
+.pv-steps button[aria-pressed=true]{background:var(--y)}
+.pv-note{text-align:center;font-size:13px;color:var(--mute);margin:14px auto 0}
+@media(max-width:900px){.db-chips span:nth-child(n+2){display:none}.db-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.db-charts{grid-template-columns:1fr}}
+@media(max-width:560px){.db-top .t{display:none}.db-chips{display:none}.db-live{margin-left:auto}.mon-frame{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.db-live i{animation:none}}
+
+/* ofertas */
+.of-head{text-align:center;display:grid;justify-items:center;gap:16px}
+.of-head .lead{margin:0 auto}
+.of-seg{position:relative;display:inline-flex;background:#fff;border-radius:999px;padding:5px;margin-top:12px}
+.of-seg button{position:relative;z-index:1;font:inherit;font-weight:600;font-size:15px;border:0;background:none;padding:10px 26px;border-radius:999px;cursor:pointer;color:#000;transition:color .35s}
+.of-seg button[aria-selected=true]{color:#fff}
+.of-seg .pill{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:#000;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+.of-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;align-items:stretch;padding-top:12px}
+.of{border-radius:20px;padding:32px 30px 30px;display:flex;flex-direction:column;position:relative;background:#fff;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.of.g{background:var(--y)}
+.of.m{background:#000;color:#fff}
+.of.on{transform:translateY(-12px);box-shadow:0 34px 60px -26px rgba(0,0,0,.42)}
+.of-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.of h3{font-size:clamp(36px,3.6vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.of.m h3{color:var(--y)}
+.of-ic{width:46px;height:46px;flex:none;fill:var(--y)}
+.of.g .of-ic{fill:#000}
+.of-sub{font-size:16px;opacity:.78;margin:8px 0 22px}
+.of-inc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding:0 0 22px;border-bottom:1px solid rgba(0,0,0,.12);list-style:none}
+.of.m .of-inc{border-color:rgba(255,255,255,.18)}
+.of-inc li{font-size:12px;font-weight:600;border-radius:999px;padding:5px 11px;background:rgba(0,0,0,.07)}
+.of.m .of-inc li{background:rgba(255,255,255,.12)}
+.of-inc li.off{background:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);opacity:.5;text-decoration:line-through}
+.of-plus{font-weight:700;font-size:15px;margin:0 0 12px}
+.of ul.ft{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.of ul.ft li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+.of ul.ft svg{flex:none;width:20px;height:20px;margin-top:1px}
+.of .ck{fill:var(--y)}.of.g .ck{fill:#000}
+.of .btn{margin-top:auto;justify-content:center}
+.of.g .btn{background:#000;color:#fff}.of.g .btn:hover{background:#fff;color:#000}
+.of.m .btn:hover{background:#fff;color:#000}
+.of-all{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:20px 36px;align-items:start;margin-top:clamp(40px,5vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+.of-all>div{display:flex;gap:14px}
+.of-all svg{width:28px;height:28px;flex:none;margin-top:2px}
+.of-all p{margin:0;font-size:15px;color:var(--mute)}.of-all p b{color:#000}
+.of-cmp{margin-top:28px}
+.of-cmp summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.of-cmp summary::-webkit-details-marker{display:none}
+.of-cmp summary::after{content:"+";display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--y);transition:background-color .3s,color .3s}
+.of-cmp summary:hover::after{background:#000;color:var(--y)}
+.of-cmp[open] summary::after{content:"–"}
+.cmp-w{overflow-x:auto;margin-top:18px;background:#fff;border-radius:16px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.cmp th,.cmp td{padding:13px 18px;border-bottom:1px solid #ecebe6;text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-size:16px}
+.cmp thead th:nth-child(3){background:var(--y)}.cmp thead th:nth-child(4){background:#000;color:var(--y)}
+.cmp td svg{width:20px;height:20px;fill:#000;vertical-align:middle}
+.cmp td.no{color:#bbb}
+.cmp tr:last-child td{border-bottom:0}
+@media(max-width:900px){
+  .of-track{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding:12px max(5vw,16px) 28px;scroll-padding-inline:max(5vw,16px)}
+  .of-track::-webkit-scrollbar{display:none}
+  .of{scroll-snap-align:center}
+  .of.on{transform:none;box-shadow:0 20px 40px -26px rgba(0,0,0,.4)}
+  .of-all{grid-template-columns:1fr}.of-all>.eb{margin-bottom:-6px}
+}
+@media(max-width:420px){.of-seg button{padding:10px 18px}}
+@media(prefers-reduced-motion:reduce){.of,.of-seg .pill,.bar i,.fz-bars .tr i,.hb .tr i,.ln-path{transition:none}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Ícone oficial iLLuma (Icone_Versoes-11.svg), sem alterações -->
+    <symbol id="ic" viewBox="0 0 232.7 232.7"><polygon points="193.73 0 193.73 140.47 116.19 7.23 82.45 26.74 160.14 160.27 25.63 83.12 6.15 116.9 140.1 193.73 0 193.73 0 232.7 232.7 232.7 232.7 198.8 232.7 0 193.73 0"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></symbol>
+    <symbol id="ck" viewBox="0 0 20 20"><path d="M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.4 14.2L4.8 10.4l1.4-1.4 2.4 2.4 5.2-5.2 1.4 1.4-6.6 6.6Z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#topo"><img src="assets/brand/logo-positivo.svg" alt="iLLuma" width="120" height="39"></a>
+    <ul>
+      <li><a href="#problema">O problema</a></li>
+      <li><a href="#faz">Como funciona</a></li>
+      <li><a href="#docente">Professor</a></li>
+      <li><a href="#gestao">Gestão</a></li>
+      <li><a href="#painel">Painel</a></li>
+      <li><a href="#ofertas">Ofertas</a></li>
+    </ul>
+    <a class="btn wa" href="#" target="_blank" rel="noopener">Fale conosco</a>
+  </nav>
+</header>
+
+<main id="topo">
+  <section class="band top">
+    <div class="wrap hero">
+      <div class="txt">
+        <p class="tag">A inteligência que ilumina a aprendizagem</p>
+        <h1><b>Tecnologia avançada.</b> Educação humana.</h1>
+        <p class="lead">Um software inteligente que entende com clareza os gaps de cada estudante e constrói uma jornada personalizada de aprendizagem, <b style="color:#000;font-weight:600">percorrida com a orientação do professor.</b></p>
+        <div class="cta">
+          <a class="btn wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" fill="currentColor"><use href="#wa"/></svg>Conversar no WhatsApp</a>
+          <a class="btn ghost" href="#faz">Como funciona</a>
+          <a class="btn ghost" href="#ofertas">Ver ofertas</a>
+        </div>
+      </div>
+      <div class="hart">
+        <div class="glow" aria-hidden="true"></div>
+        <svg class="hray" viewBox="0 0 232.7 232.7" aria-hidden="true"><use href="#ic"/></svg>
+        <img class="masc" src="assets/img/mascote-hero.webp" alt="Mascote da iLLuma: uma vagalume de óculos com tablet e mochila" width="1000" height="994">
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="problema">
+    <div class="wrap">
+      <div class="pb-head">
+        <h2 class="rv">O problema: <b>existe um gap de formação no Brasil</b></h2>
+        <p class="pb-big">Na rede pública, a maior parte dos estudantes <b>não domina o esperado para a série</b>. E o gap cresce a cada etapa, sobretudo em Matemática.</p>
+      </div>
+      <div class="gap">
+        <div class="gap-t" role="table" aria-label="Aprendizagem adequada por etapa e disciplina, Saeb 2025">
+          <div class="gap-top" role="row"><span class="gap-hd" style="display:block">Etapa</span>
+            <div class="gap-hd"><span>Disciplina</span><span>Adequada</span><span>Distribuição</span><span>Gap total</span><span>Abaixo do básico</span></div></div>
+          <div class="gap-g"><div class="et"><b>5º ano</b><small>Fund. I</small></div><div>
+            <div class="gap-r"><span class="d">Língua Portuguesa</span><span class="a">60,7%</span><span class="bar"><i style="--w:60.7%"></i><i style="--w:28.3%"></i><i style="--w:11%"></i></span><b class="g">39,3%</b><span class="c">11,0%</span></div>
+            <div class="gap-r"><span class="d">Matemática</span><span class="a">50,6%</span><span class="bar"><i style="--w:50.6%"></i><i style="--w:32.5%"></i><i style="--w:16.9%"></i></span><b class="g">49,4%</b><span class="c">16,9%</span></div>
+          </div></div>
+          <div class="gap-g"><div class="et"><b>9º ano</b><small>Fund. II</small></div><div>
+            <div class="gap-r"><span class="d">Língua Portuguesa</span><span class="a">38,3%</span><span class="bar"><i style="--w:38.3%"></i><i style="--w:46%"></i><i style="--w:15.7%"></i></span><b class="g">61,7%</b><span class="c">15,7%</span></div>
+            <div class="gap-r"><span class="d">Matemática</span><span class="a">18,8%</span><span class="bar"><i style="--w:18.8%"></i><i style="--w:51.9%"></i><i style="--w:29.3%"></i></span><b class="g">81,2%</b><span class="c hot">29,3%</span></div>
+          </div></div>
+          <div class="gap-g"><div class="et"><b>3ª série</b><small>Ensino Médio</small></div><div>
+            <div class="gap-r"><span class="d">Língua Portuguesa</span><span class="a">35,2%</span><span class="bar"><i style="--w:35.2%"></i><i style="--w:33.6%"></i><i style="--w:31.2%"></i></span><b class="g">64,8%</b><span class="c hot">31,2%</span></div>
+            <div class="gap-r"><span class="d">Matemática</span><span class="a">8,5%</span><span class="bar"><i style="--w:8.5%"></i><i style="--w:32.9%"></i><i style="--w:58.6%"></i></span><b class="g">91,5%</b><span class="c hot">58,6%</span></div>
+          </div></div>
+          <div class="gap-leg"><span><i style="background:#d4d4d6"></i>Adequada</span><span><i style="background:var(--y)"></i>Básico</span><span><i style="background:#000"></i>Abaixo do básico</span></div>
+        </div>
+        <aside class="gap-hl">
+          <svg aria-hidden="true"><use href="#ic"/></svg>
+          <div class="gap-n" data-to="91.5">91,5%</div>
+          <p>dos estudantes da 3ª série do Ensino Médio <b>não têm aprendizagem adequada em Matemática.</b></p>
+          <p><b>58,6%</b> estão abaixo do básico.</p>
+        </aside>
+      </div>
+      <p class="src">Rede pública. Aprendizagem adequada = níveis Proficiente + Avançado; o gap total é o complemento (quem não domina o esperado para a série). Fonte: Sistema de Avaliação da Educação Básica (Saeb 2025), Inep / Ministério da Educação (MEC), divulgado em agosto de 2026.</p>
+      <div class="pb-head pb-2">
+        <h3 class="rv">Saber que o estudante errou <b>não basta</b></h3>
+        <p class="pb-big">Saber que um estudante errou uma questão ou apresentou baixo desempenho em determinada habilidade <b>ainda não oferece ao professor todas as informações necessárias</b> para planejar uma intervenção.</p>
+      </div>
+      <p class="pb-q">É preciso investigar o que aquela resposta pode revelar:</p>
+      <div class="pb-cards">
+          <article class="pb-card">
+            <svg class="pb-ic" style="transform:rotate(0deg)" aria-hidden="true"><use href="#ic"/></svg>
+            <div><h3>Conceito</h3><p>uma dificuldade conceitual</p></div>
+          </article>
+          <article class="pb-card">
+            <svg class="pb-ic" style="transform:rotate(90deg)" aria-hidden="true"><use href="#ic"/></svg>
+            <div><h3>Procedimento</h3><p>um procedimento ainda não compreendido</p></div>
+          </article>
+          <article class="pb-card">
+            <svg class="pb-ic" style="transform:rotate(180deg)" aria-hidden="true"><use href="#ic"/></svg>
+            <div><h3>Relação</h3><p>uma relação que não foi estabelecida</p></div>
+          </article>
+          <article class="pb-card">
+            <svg class="pb-ic" style="transform:rotate(270deg)" aria-hidden="true"><use href="#ic"/></svg>
+            <div><h3>Estratégia</h3><p>uma estratégia inadequada à situação</p></div>
+          </article>
+      </div>
+      <div class="pb-foot">
+        <p>Nossa proposta aproxima a avaliação das decisões de ensino, oferecendo ao professor <b>uma análise pedagógica das respostas e possibilidades concretas de intervenção.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faz">
+    <div class="wrap">
+      <div class="split" style="align-items:end">
+        <h2 class="rv">O que a <b>iLLuma faz</b></h2>
+        <p class="lead">Um software inteligente que entende com clareza os gaps de cada estudante e constrói uma jornada personalizada de aprendizagem, percorrida com a orientação do professor.</p>
+      </div>
+      <ol class="fz-flow" style="list-style:none;padding:0">
+        <li class="fz-c"><span class="n">01</span><h3>Diagnóstico</h3><p>Uma prova identifica com clareza os gaps de cada estudante.</p></li>
+        <li class="fz-c k"><span class="n">02</span><h3>Jornada personalizada</h3><p>A iLLuma gera um caminho de aprendizagem sob medida.</p></li>
+        <li class="fz-c"><span class="n">03</span><h3>Percurso orientado</h3><p>O estudante percorre a jornada com o professor ao lado.</p></li>
+      </ol>
+      <div class="fz-loop"><span><b>Nova avaliação</b> recalibra a jornada</span></div>
+      <div class="fz-cy">
+        <div class="fz-cyh"><p class="eb">Ao longo do ano letivo</p><div class="fz-leg"><span><i style="background:#000"></i>Avaliação</span><span><i style="background:var(--y)"></i>Jornada</span></div></div>
+        <div class="fz-bars">
+          <div><span class="tr"><i></i><i></i></span>Ciclo 1</div>
+          <div><span class="tr"><i></i><i></i></span>Ciclo 2</div>
+          <div><span class="tr"><i></i><i></i></span>Ciclo 3</div>
+          <div><span class="tr"><i></i><i></i></span>Ciclo 4</div>
+        </div>
+        <p class="fz-foot">O professor <b>orienta cada passo.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="docente">
+    <div class="wrap duo">
+      <img class="prof" src="assets/img/professora.webp" alt="Professora sorrindo em sala de aula, recortada pelos raios da marca" width="1100" height="1099" loading="lazy">
+      <div>
+        <h2 class="rv">O professor é <b>o centro do sistema</b></h2>
+        <p class="lead" style="margin-top:24px">Ele é o facilitador: a iLLuma entrega a ele o controle dos caminhos de cada aluno.</p>
+        <p>O docente é o usuário central da plataforma. Ele interpreta as informações, seleciona e adapta as propostas e conduz as intervenções com seus estudantes.</p>
+        <p class="eb" style="margin-top:28px">Seu papel na jornada</p>
+        <div class="roles">
+          <div><svg class="ray" aria-hidden="true"><use href="#ic"/></svg><div><h3>Incentivar</h3><p>Motiva cada estudante a seguir em frente.</p></div></div>
+          <div><svg class="ray" aria-hidden="true"><use href="#ic"/></svg><div><h3>Engajar</h3><p>Mantém a turma envolvida no percurso.</p></div></div>
+          <div><svg class="ray" aria-hidden="true"><use href="#ic"/></svg><div><h3>Acompanhar</h3><p>Vê onde cada aluno está e como evolui.</p></div></div>
+          <div><svg class="ray" aria-hidden="true"><use href="#ic"/></svg><div><h3>Iluminar</h3><p>Mostra o próximo passo com clareza.</p></div></div>
+        </div>
+        <div class="fact">
+          <svg class="ray" aria-hidden="true"><use href="#ic"/></svg>
+          <p>Inicialmente, o projeto contempla o eixo <b>Números</b>, na transição do <b>4º para o 5º ano</b> do Ensino Fundamental. O foco é investigar conhecimentos necessários à continuidade da aprendizagem e apoiar o trabalho com aqueles que ainda não estão consolidados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="matriz">
+    <div class="wrap">
+      <div class="mx-head">
+        <h2 class="rv">A matriz processual de aprendizagem: <b>o ponto de partida</b></h2>
+        <p class="lead">A avaliação não começa na elaboração das questões: seu ponto de partida é a compreensão de como o conhecimento matemático se desenvolve.</p>
+      </div>
+      <p class="mx-intro">Partimos de uma análise criteriosa sobre o que é essencial que o estudante aprenda em Matemática, em cada ano escolar e em cada eixo do conhecimento matemático, identificando ideias, conceitos e aprendizagens estruturantes que sustentam a construção de conhecimentos posteriores. Com base nesse estudo, elaboramos uma matriz processual de aprendizagem para cada eixo, orientada por:</p>
+      <ol class="pillars">
+        <li><span class="pn">1</span><svg class="pi" aria-hidden="true"><use href="#ic"/></svg><h3>Continuidade</h3><p>Evita que o processo de construção de uma ideia matemática seja interrompido em determinado ano e retomado apenas posteriormente, sem as articulações necessárias.</p></li>
+        <li><span class="pn">2</span><svg class="pi" style="transform:rotate(90deg)" aria-hidden="true"><use href="#ic"/></svg><h3>Progressão</h3><p>Organiza os conceitos ao longo da escolaridade, em cada ano escolar e em cada eixo do conhecimento matemático.</p></li>
+        <li><span class="pn">3</span><svg class="pi" style="transform:rotate(180deg)" aria-hidden="true"><use href="#ic"/></svg><h3>Aprofundamento</h3><p>Amplia as aprendizagens estruturantes que sustentam a construção de conhecimentos posteriores.</p></li>
+      </ol>
+      <div class="mx-commit">
+        <img src="assets/img/laptop-raios.webp" alt="" width="900" height="900" loading="lazy">
+        <div>
+          <p class="quote">Nosso compromisso é identificar aquilo que o estudante <b>não pode deixar de aprender em cada etapa</b>, por constituir fundamento indispensável para novas aprendizagens.</p>
+          <p>Essa matriz fundamenta a seleção das habilidades, a construção dos itens e a interpretação diagnóstica das respostas. Dessa forma, a plataforma oferece ao professor elementos para compreender o percurso de aprendizagem do estudante e planejar intervenções que assegurem sua continuidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="diferencial">
+    <div class="wrap split">
+      <div>
+        <h2 class="rv">Cada resposta <b>é um indício</b></h2>
+        <p class="lead" style="margin-top:24px">Nosso principal diferencial é vincular cada opção de resposta a uma hipótese diagnóstica e a uma trilha de aprendizagem disponibilizada ao docente.</p>
+        <p class="motto">Mesma nota, <b>orientações diferentes.</b></p>
+        <p>Dois estudantes que erram a mesma questão podem precisar de intervenções diferentes, porque as alternativas escolhidas indicam dificuldades distintas. E uma resposta correta pode orientar propostas de aprofundamento, aplicação ou ampliação.</p>
+        <p style="color:var(--mute);font-size:15px">A resposta isolada é um indício: a hipótese precisa ser analisada pelo professor junto com outras respostas, produções e observações dos estudantes.</p>
+      </div>
+      <div class="quiz" aria-live="polite" x-data="quiz">
+        <p class="q">Qual número tem 3 centenas, 4 dezenas e 5 unidades?</p>
+        <div class="opts" role="group" aria-label="Alternativas">
+          <template x-for="(o,i) in opts" :key="o.k">
+            <button type="button" @click="pick(o.k)" :aria-pressed="sel===o.k"><i x-text="'ABCD'[i]"></i><span x-text="o.v"></span></button>
+          </template>
+        </div>
+        <div class="hyp">
+          <h3 x-text="sel ? H[sel][0] : 'Escolha uma alternativa'"></h3>
+          <p x-text="sel ? H[sel][1] : 'Veja a hipótese diagnóstica e a trilha que cada resposta pode indicar ao professor.'"></p>
+          <p class="trl" x-show="sel" x-text="sel && H[sel][2]"></p>
+        </div>
+        <p class="small">Exemplo ilustrativo de composição de números, criado para esta prévia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="percurso">
+    <div class="wrap">
+      <div class="split" style="align-items:end">
+        <h2 class="rv">Da resposta <b>à intervenção pedagógica</b></h2>
+        <p class="lead">O funcionamento proposto conecta cinco momentos, em um processo contínuo de planejamento, intervenção e acompanhamento.</p>
+      </div>
+      <ol class="steps">
+        <li><span>1</span><div><h3>Avaliação diagnóstica</h3><p>Questões elaboradas com intenção diagnóstica, a partir da matriz processual de aprendizagem.</p></div></li>
+        <li><span>2</span><div><h3>Análise das respostas</h3><p>Identificação de indícios sobre conhecimentos mobilizados e aprendizagens ainda não consolidadas.</p></div></li>
+        <li><span>3</span><div><h3>Indicação de trilhas</h3><p>Apresentação ao docente de percursos relacionados às hipóteses diagnósticas.</p></div></li>
+        <li><span>4</span><div><h3>Intervenção pedagógica</h3><p>Seleção, adaptação e desenvolvimento das propostas pelo professor.</p></div></li>
+        <li><span>5</span><div><h3>Reavaliação</h3><p>Observação dos avanços, revisão das hipóteses e definição dos próximos passos.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band yel" id="trilhas">
+    <div class="wrap split">
+      <div>
+        <h2 class="rv">Como serão as <b>trilhas de aprendizagem</b></h2>
+        <p class="lead" style="margin-top:24px">Recursos de apoio ao trabalho docente, organizados para desenvolver as aprendizagens relacionadas às necessidades identificadas.</p>
+        <div class="res"><span>Vídeos explicativos</span><span>Jogos e desafios</span><span>Materiais manipuláveis</span><span>Situações-problema</span><span>Exercícios graduados</span><span>Diferentes representações</span><span>Orientações para a mediação</span><span>Atividades de reavaliação</span></div>
+        <p>As propostas ajudam os estudantes a compreender conceitos, estabelecer relações, explicar procedimentos e construir estratégias. O professor pode usá-las em intervenções individuais, em pequenos grupos ou com a turma.</p>
+      </div>
+      <div><img src="assets/img/app.webp" alt="Telas do aplicativo iLLuma" width="1000" height="990" loading="lazy" style="width:100%;height:auto"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="apoio">
+    <div class="wrap split" style="align-items:center">
+      <img src="assets/img/prof-tablet.webp" alt="Professora sorrindo com um tablet" width="900" height="1228" loading="lazy" style="width:min(100%,440px);height:auto;justify-self:center">
+      <div>
+        <h2 class="rv">Apoio às decisões <b>do professor</b></h2>
+        <p class="lead" style="margin:20px 0">A plataforma pretende disponibilizar informações que ajudem o docente a reconhecer necessidades individuais e recorrentes na turma, organizar agrupamentos e selecionar intervenções. Seu uso poderá apoiar perguntas como:</p>
+        <div class="acc">
+          <details><summary>O que os estudantes já compreendem?</summary><p>Uma resposta correta pode orientar propostas de aprofundamento, aplicação ou ampliação da aprendizagem.</p></details>
+          <details><summary>Quais dificuldades aparecem nas respostas?</summary><p>A análise das respostas identifica indícios sobre conhecimentos mobilizados e aprendizagens ainda não consolidadas.</p></details>
+          <details><summary>Que hipóteses podem explicar essas dificuldades?</summary><p>Cada alternativa é elaborada com uma intenção diagnóstica. Sua função é oferecer indícios sobre os conhecimentos e as formas de raciocínio mobilizados pelo estudante.</p></details>
+          <details><summary>Que atividades podem favorecer o avanço?</summary><p>As trilhas poderão reunir vídeos explicativos, jogos e desafios matemáticos, atividades com materiais manipuláveis, situações-problema, exercícios graduados e propostas com diferentes representações.</p></details>
+          <details><summary>Quais evidências mostram que a aprendizagem está se consolidando?</summary><p>A reavaliação permite a observação dos avanços, a revisão das hipóteses e a definição dos próximos passos.</p></details>
+        </div>
+        <p class="note">O professor mantém a responsabilidade pela interpretação pedagógica e pela condução do ensino. As informações da plataforma ampliam os subsídios disponíveis para essas decisões.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="gestao">
+    <div class="wrap">
+      <div class="split" style="align-items:end">
+        <h2 class="rv">Gestão: <b>do aluno à rede, cada um vê o que precisa</b></h2>
+        <p class="lead"><b style="color:#000">Granularidade de informação:</b> do individual ao sistêmico, a partir dos mesmos dados.</p>
+      </div>
+      <div class="gs" id="gs">
+        <div class="gs-txt" aria-live="polite"><div class="in">
+          <p class="eb" id="gsEb">1 aluno</p>
+          <h3 id="gsT">Aluno</h3>
+          <p id="gsP">Sabe onde está, o que está perseguindo e como evoluiu desde o diagnóstico.</p>
+        </div></div>
+        <div class="gs-stage">
+          <div class="gs-crumb" id="gsCrumb">Rede</div>
+          <svg id="gsMap" viewBox="-20 0 510 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa ilustrativo da rede: escolas, turmas e alunos"></svg>
+          <div class="gs-leg"><span><i style="background:#c9c9cb"></i>Adequado</span><span><i style="background:var(--y)"></i>Básico</span><span><i style="background:#000"></i>Crítico</span></div>
+        </div>
+        <div class="gs-steps" role="tablist" aria-label="Níveis de visualização">
+          <button class="gs-step" role="tab" aria-selected="true"><small>1 aluno</small><b>Aluno</b></button>
+          <button class="gs-step" role="tab" aria-selected="false"><small>1 turma</small><b>Professor</b></button>
+          <button class="gs-step" role="tab" aria-selected="false"><small>1 escola</small><b>Diretor e escola</b></button>
+          <button class="gs-step" role="tab" aria-selected="false"><small>Toda a rede</small><b>Município ou grupo educacional</b></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="painel">
+    <div class="wrap">
+      <div class="split" style="align-items:end">
+        <h2 class="rv">Um painel vivo <b>da evolução da rede</b></h2>
+        <p class="lead">Visibilidade completa de alunos, professores, turmas e escolas: um painel vivo da construção de habilidades e da redução sistêmica dos gaps.</p>
+      </div>
+      <div class="mon" id="mon">
+        <div class="mon-frame">
+          <div class="mon-screen" id="db">
+            <div class="db-top">
+              <img src="assets/brand/logo-negativo.svg" alt="iLLuma" width="62" height="20">
+              <span class="t">Painel de controle</span>
+              <div class="db-chips"><span>Rede: Municipal</span><span>Escola: Todas</span><span>Turma: Todas</span><span>Ano: 2026</span></div>
+              <span class="db-live"><i></i><span id="dbLive">Avaliação 1 de 5</span></span>
+            </div>
+            <div class="db-body">
+              <div class="db-kpis">
+                <div class="kpi"><small>Estudantes acompanhados</small><div class="v"><strong>12.480</strong><em>em 38 escolas</em></div></div>
+                <div class="kpi"><small>Aprendizagem adequada</small><div class="v"><strong id="kA">38%</strong><em class="up" id="kAd">diagnóstico</em></div></div>
+                <div class="kpi"><small>Gap médio da rede</small><div class="v"><strong id="kG">62%</strong><em class="up" id="kGd">ponto de partida</em></div></div>
+                <div class="kpi"><small>Engajamento nas jornadas</small><div class="v"><strong id="kE">72%</strong><em>alunos ativos na semana</em></div></div>
+              </div>
+              <div class="db-charts">
+                <div class="chart"><h4>Evolução da aprendizagem adequada (%)</h4><svg id="ln" viewBox="0 0 300 172" aria-label="Gráfico de linha"></svg></div>
+                <div class="chart"><h4>Gap por escola (%)</h4><div class="hb" id="hb"></div></div>
+                <div class="chart"><h4>Mapa de habilidades por turma</h4><div class="hm" id="hm"></div>
+                  <div class="hm-leg"><span><i style="background:#d4d4d6"></i>Adequado</span><span><i style="background:var(--y)"></i>Básico</span><span><i style="background:#000"></i>Crítico</span></div></div>
+              </div>
+            </div>
+            <div class="db-tip" id="dbTip"></div>
+          </div>
+        </div>
+        <div class="mon-neck"></div><div class="mon-base"></div>
+      </div>
+      <div class="pv-ctl">
+        <span>Avaliações ao longo do ano</span>
+        <button class="pv-play" id="pvPlay" aria-label="Reproduzir evolução"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path id="pvIco" d="M4 2l10 6-10 6z"/></svg></button>
+        <div class="pv-steps" id="pvSteps"></div>
+      </div>
+      <p class="pv-note">Dados ilustrativos para demonstração do painel.</p>
+    </div>
+  </section>
+
+  <section class="band" id="diferenciais">
+    <div class="wrap">
+      <h2 class="rv">Diferenciais <b>da proposta</b></h2>
+      <div class="grid6" id="g6"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="ofertas">
+    <div class="wrap">
+      <div class="of-head">
+        <h2 class="rv">Nossas <b>ofertas</b></h2>
+        <p class="lead">Três formas de levar a iLLuma para a sua rede, da avaliação diagnóstica à formação docente.</p>
+        <div class="of-seg" role="tablist" aria-label="Ofertas"><span class="pill" aria-hidden="true"></span>
+          <button role="tab" aria-selected="false" data-i="0">Light</button>
+          <button role="tab" aria-selected="true" data-i="1">Gold</button>
+          <button role="tab" aria-selected="false" data-i="2">Master</button>
+        </div>
+      </div>
+      <div class="of-track" id="ofTrack">
+        <article class="of l">
+          <div class="of-top"><h3>Light</h3><svg class="of-ic" aria-hidden="true"><use href="#ic"/></svg></div>
+          <p class="of-sub">Avaliação diagnóstica</p>
+          <ul class="of-inc" aria-label="Inclui"><li>Diagnóstico</li><li class="off">Jornadas</li><li class="off">Gestão</li><li class="off">Formação</li></ul>
+          <ul class="ft">
+            <li><svg class="ck"><use href="#ck"/></svg>Elaboração automática e correção pelo sistema</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Aplicação em vários momentos do ano</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Questões que revelam a origem das dificuldades: mesma nota, orientações diferentes</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Relatórios por estudante, turma, escola e rede</li>
+          </ul>
+          <a class="btn wa" data-plan="Light" href="#" target="_blank" rel="noopener">Quero a oferta Light</a>
+        </article>
+        <article class="of g on">
+          <div class="of-top"><h3>Gold</h3><svg class="of-ic" aria-hidden="true"><use href="#ic"/></svg></div>
+          <p class="of-sub">Diagnóstico, jornadas e gestão</p>
+          <ul class="of-inc" aria-label="Inclui"><li>Diagnóstico</li><li>Jornadas</li><li>Gestão</li><li class="off">Formação</li></ul>
+          <p class="of-plus">Tudo do Light, mais:</p>
+          <ul class="ft">
+            <li><svg class="ck"><use href="#ck"/></svg>Criação das jornadas personalizadas</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Reaplicação das avaliações ao longo do ano</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Painel de gestão com acesso para cada nível da rede</li>
+          </ul>
+          <a class="btn wa" data-plan="Gold" href="#" target="_blank" rel="noopener">Quero a oferta Gold</a>
+        </article>
+        <article class="of m">
+          <div class="of-top"><h3>Master</h3><svg class="of-ic" aria-hidden="true"><use href="#ic"/></svg></div>
+          <p class="of-sub">Gestão e formação docente</p>
+          <ul class="of-inc" aria-label="Inclui"><li>Diagnóstico</li><li>Jornadas</li><li>Gestão</li><li>Formação</li></ul>
+          <p class="of-plus">Tudo do Gold, mais:</p>
+          <ul class="ft">
+            <li><svg class="ck"><use href="#ck"/></svg>Curso de formação de professores multiplicadores</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Aprofundamento no uso do sistema</li>
+            <li><svg class="ck"><use href="#ck"/></svg>Estratégias de acompanhamento, engajamento e aprendizagem</li>
+          </ul>
+          <a class="btn wa" data-plan="Master" href="#" target="_blank" rel="noopener">Quero a oferta Master</a>
+        </article>
+      </div>
+      <details class="of-cmp">
+        <summary>Comparar as ofertas lado a lado</summary>
+        <div class="cmp-w"><table class="cmp" id="cmp"></table></div>
+      </details>
+      <div class="of-all">
+        <p class="eb">Em todas<br>as ofertas</p>
+        <div><svg class="ray" aria-hidden="true"><use href="#ic"/></svg><p><b>Digital ou impresso:</b> provas e jornadas digitais ou impressas. O gabarito impresso, com o nome do aluno, é fotografado pelo professor e lançado no sistema.</p></div>
+        <div><svg class="ray" aria-hidden="true"><use href="#ic"/></svg><p><b>Setup de implantação:</b> parâmetros do sistema, listas de estudantes, realidade de cada escola e cadastro de interlocutores e acessos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contato">
+    <div class="wrap close">
+      <div>
+        <h2 class="rv">Menos suposição. <b>Muito mais compreensão.</b></h2>
+        <p class="lead" style="margin-top:24px">Pretendemos contribuir para um ensino de Matemática mais atento às formas de pensar dos estudantes e às suas necessidades de aprendizagem. Nossa proposta é transformar as respostas dos estudantes em informações pedagógicas e oferecer ao professor caminhos concretos para agir sobre elas.</p>
+        <div class="cta" style="margin-top:32px"><a class="btn wa big pulse" href="#" target="_blank" rel="noopener"><svg width="20" height="20" fill="currentColor"><use href="#wa"/></svg>Conversar no WhatsApp</a></div>
+      </div>
+      <div class="mwrap">
+        <div class="mglow" aria-hidden="true"></div>
+        <img class="closeimg" src="assets/img/mascote.webp" alt="Mascote da iLLuma acenando com um tablet" width="520" height="521" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#topo"><img src="assets/brand/logo-positivo.svg" alt="iLLuma" width="96" height="31" style="height:31px;width:auto"></a>
+    <span class="sig">A inteligência que ilumina a aprendizagem</span>
+    <a id="mail" href="#">contato por e-mail</a>
+    <span>© 2026 iLLuma</span>
+  </div>
+</footer>
+<a class="float wa" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><span class="flabel">Fale com a gente</span><svg fill="#000"><use href="#wa"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.1/dist/cdn.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.14.1/cdn.min.js"></script>
+<script>
+{
+  /* Contatos: preencher antes de publicar */
+  const WHATSAPP = '';  // só números, com DDI e DDD. Ex.: 5531999999999
+  const EMAIL = '';     // ex.: contato@dominio.com.br
+  const msg = encodeURIComponent('Olá! Vim pelo site da iLLuma e gostaria de saber mais.');
+  document.querySelectorAll('a.wa').forEach(a => { const m2 = a.dataset.plan ? encodeURIComponent('Olá! Vim pelo site da iLLuma e tenho interesse na oferta ' + a.dataset.plan + '.') : msg; a.href = WHATSAPP ? 'https://wa.me/' + WHATSAPP + '?text=' + m2 : '#contato'; if (!WHATSAPP) a.removeAttribute('target'); });
+  const m = document.getElementById('mail');
+  if (EMAIL) { m.href = 'mailto:' + EMAIL; m.textContent = EMAIL; } else { m.removeAttribute('href'); }
+
+  /* botão flutuante: mostra o rótulo durante a rolagem */
+  const fl = document.querySelector('.float');
+  let ft;
+  addEventListener('scroll', () => { if (scrollY < 500) { fl.classList.remove('on'); return; } fl.classList.add('on'); clearTimeout(ft); ft = setTimeout(() => fl.classList.remove('on'), 2200); }, { passive: true });
+
+  /* questão diagnóstica (Alpine) */
+  const H = {
+    a: ['Hipótese: valor posicional', 'O estudante reconhece os algarismos, mas inverte a posição das ordens.', 'Trilha sugerida: atividades com material dourado e quadro de ordens.'],
+    b: ['Hipótese: composição', 'Reconhece o valor de cada ordem (300, 40 e 5), mas ainda encontra obstáculos para compô-los em um só número.', 'Trilha sugerida: decomposição e composição aditiva com diferentes representações.'],
+    c: ['Resposta correta', 'Compõe o número considerando o valor posicional das ordens.', 'Trilha sugerida: aprofundamento com números maiores e situações-problema.'],
+    d: ['Hipótese: estratégia inadequada', 'Soma os algarismos sem considerar o valor de cada ordem.', 'Trilha sugerida: retomar o significado de centena, dezena e unidade com materiais manipuláveis.']
+  };
+  document.addEventListener('alpine:init', () => Alpine.data('quiz', () => ({
+    H, sel: null,
+    opts: [{k:'a',v:'543'},{k:'b',v:'300405'},{k:'c',v:'345'},{k:'d',v:'12'}],
+    pick(k){ this.sel = k; }
+  })));
+
+  /* diferenciais */
+  const D = [
+    ['Matriz processual como base', 'A avaliação parte de como o conhecimento matemático se desenvolve ao longo da escolaridade.'],
+    ['Alternativas com intenção diagnóstica', 'Cada opção de resposta oferece indícios para investigar o raciocínio do estudante.'],
+    ['Trilhas vinculadas às respostas', 'Diferentes hipóteses diagnósticas orientam diferentes possibilidades de intervenção.'],
+    ['Conexão entre avaliação e ensino', 'Os resultados se desdobram em atividades, recursos e orientações para o professor.'],
+    ['Centralidade da mediação docente', 'O professor interpreta, seleciona, adapta e acompanha as propostas.'],
+    ['Acompanhamento contínuo', 'A reavaliação permite reconhecer avanços e ajustar o percurso pedagógico.']
+  ];
+  document.getElementById('g6').innerHTML = D.map((d, i) => `<div><svg class="ray" style="transform:rotate(${(i % 4) * 90}deg)"><use href="#ic"/></svg><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
+
+  /* movimento: Lenis + GSAP/ScrollTrigger */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && window.gsap && window.ScrollTrigger && window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); if (id.length < 2) return;
+      const el = document.querySelector(id); if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -72 }); }
+    }));
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero .txt > *', { y: 28, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out' });
+    gsap.from('.masc', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: .1 });
+    /* títulos palavra por palavra */
+    const split = el => { const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; f.append(sp); } }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); }); }; walk(el); return el.querySelectorAll('.w'); };
+    gsap.from(split(document.querySelector('.hero h1')), { y: 24, opacity: 0, duration: .7, stagger: .07, ease: 'power3.out', delay: .15 });
+    document.querySelectorAll('h2.rv').forEach(h => { h.classList.remove('rv'); gsap.from(split(h), { y: 22, opacity: 0, duration: .6, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }); });
+    const big = matchMedia('(min-width: 900px) and (pointer: fine)').matches;
+    if (big) {
+      /* paralaxe */
+      gsap.to('.hray', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to('.glow', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+      const mw = document.querySelector('.mwrap'), cw = document.querySelector('#contato .close');
+      gsap.fromTo(mw, { x: () => cw.getBoundingClientRect().left - mw.getBoundingClientRect().left + gsap.getProperty(mw, 'x'), yPercent: -55 }, { x: 0, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '#contato', start: 'top bottom', end: 'center 60%', scrub: .6, invalidateOnRefresh: true } });
+      /* tilt do mascote */
+      const hart = document.querySelector('.hart'), masc = document.querySelector('.masc');
+      const rx = gsap.quickTo(masc, 'rotationX', { duration: .6, ease: 'power3' }), ry = gsap.quickTo(masc, 'rotationY', { duration: .6, ease: 'power3' });
+      hart.addEventListener('pointermove', e => { const r = hart.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 14); rx(-((e.clientY - r.top) / r.height - .5) * 10); });
+      hart.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    }
+    /* tom de fundo entre seções */
+    document.documentElement.classList.add('tone');
+    document.querySelectorAll('main > section').forEach(sec => {
+      if (sec.classList.contains('yel')) { ScrollTrigger.create({ trigger: sec, start: 'top 60%', end: 'bottom 40%', toggleClass: 'lit' }); return; }
+      const c = sec.classList.contains('alt') ? '#eaeaeb' : '#f2f1ec';
+      ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: st => { if (st.isActive) document.body.style.backgroundColor = c; } });
+    });
+    gsap.utils.toArray('.rv, .grid6 > div, .pb-card, .quiz').forEach(el =>
+      gsap.from(el, { y: 36, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+    gsap.utils.toArray('.prof, .pillars li, .mx-commit img, .steps li, #apoio img, #trilhas img').forEach(el => gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+  }
+}
+</script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const onView = (el, fn, th = .3) => {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: th });
+    io.observe(el);
+  };
+  const count = (el, from, to, d, suf, dur = 1400) => {
+    if (still) { el.textContent = fmt(to, d) + suf; return; }
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e, d) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+
+  /* gap Saeb */
+  const gap = document.querySelector('.gap');
+  onView(gap, () => { gap.classList.add('on'); const n = gap.querySelector('.gap-n'); count(n, 0, 91.5, 1, '%', 1600); });
+  gap.querySelectorAll('.gap-r').forEach((r, i) => r.querySelectorAll('.bar i').forEach((b, j) => b.style.transitionDelay = (i * .12 + j * .25) + 's'));
+
+  /* ciclos */
+  const cy = document.querySelector('.fz-cy');
+  cy.querySelectorAll('.tr i').forEach((b, i) => b.style.transitionDelay = (i * .32) + 's');
+  onView(cy, () => cy.classList.add('on'), .4);
+
+  /* ===== Gestão: do aluno à rede ===== */
+  const NS = 'http://www.w3.org/2000/svg';
+  const map = document.getElementById('gsMap');
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const COL = ['#c9c9cb', '#f7b52e', '#000'];
+  const TURMAS = ['5º A', '5º B', '9º A', '9º B'];
+  const FS = 1, FC = 1, FD = 12; // escola, turma e aluno em foco
+  const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.append(e); return e; };
+  const rects = { sc: [], cl: [] }; let focusDot;
+  for (let s = 0; s < 6; s++) {
+    const sx = 10 + (s % 3) * 155, sy = 10 + Math.floor(s / 3) * 162;
+    const g = mk('g', { class: 'sc' }, map);
+    mk('rect', { x: sx, y: sy, width: 140, height: 150, rx: 8, fill: '#f2f1ec' }, g);
+    const t = mk('text', { x: sx + 10, y: sy + 16, 'font-size': 9, 'font-weight': 700, 'font-family': 'Poppins,sans-serif' }, g); t.textContent = 'Escola ' + (s + 1);
+    rects.sc.push([sx, sy, 140, 150]);
+    rects.cl.push([]);
+    for (let c = 0; c < 4; c++) {
+      const cx = sx + 12 + (c % 2) * 64, cyy = sy + 30 + Math.floor(c / 2) * 60;
+      const cg = mk('g', { class: 'cl' }, g);
+      mk('rect', { x: cx - 3, y: cyy - 3, width: 58, height: 56, rx: 4, fill: '#fff' }, cg);
+      const ct = mk('text', { x: cx + 1, y: cyy + 4, 'font-size': 4.2, 'font-weight': 600, fill: '#555', 'font-family': 'Poppins,sans-serif' }, cg); ct.textContent = TURMAS[c];
+      rects.cl[s].push([cx - 3, cyy - 3, 58, 56]);
+      for (let d = 0; d < 25; d++) {
+        const r = rnd(), st = r < .63 ? 0 : r < .88 ? 1 : 2;
+        const dx = cx + 6 + (d % 5) * 10, dy = cyy + 10 + Math.floor(d / 5) * 9;
+        const dot = mk('circle', { class: 'd', cx: dx, cy: dy, r: 3.3, fill: COL[st] }, cg);
+        if (s === FS && c === FC && d === FD) { dot.setAttribute('fill', COL[1]); focusDot = dot; }
+      }
+    }
+  }
+  /* destaque do aluno */
+  const fx = +focusDot.getAttribute('cx'), fy = +focusDot.getAttribute('cy');
+  const ring = mk('circle', { cx: fx, cy: fy, r: 4.6, fill: 'none', stroke: '#000', 'stroke-width': .7, opacity: 0 }, map);
+  if (!still) { mk('animate', { attributeName: 'r', values: '4.6;6.4;4.6', dur: '2s', repeatCount: 'indefinite' }, ring); }
+  const tag = mk('text', { x: fx + 8, y: fy + 1.5, 'font-size': 4, 'font-weight': 700, 'font-family': 'Poppins,sans-serif', opacity: 0 }, map); tag.textContent = 'Aluno';
+  const fit = ([x, y, w, h], pad) => { x -= pad; y -= pad; w += pad * 2; h += pad * 2; const A = 1.5; if (w / h < A) { const nw = h * A; x -= (nw - w) / 2; w = nw; } else { const nh = w / A; y -= (nh - h) / 2; h = nh; } return [x, y, w, h]; };
+  const VB = [fit([fx - 34, fy - 23, 68, 46], 0), fit(rects.cl[FS][FC], 4), fit(rects.sc[FS], 6), [-20, 0, 510, 340]];
+  const L = [
+    ['1 aluno', 'Aluno', 'Sabe onde está, o que está perseguindo e como evoluiu desde o diagnóstico.', 'Rede › Escola 2 › 5º B › <b>Aluno</b>'],
+    ['1 turma', 'Professor', 'Conhece o mapa de gaps e habilidades da sala e a evolução coletiva e individual da turma.', 'Rede › Escola 2 › <b>5º B</b>'],
+    ['1 escola', 'Diretor e escola', 'Vê cada aluno, professor e sala, o todo e as partes: gaps, jornadas, evolução, resultados e engajamento.', 'Rede › <b>Escola 2</b>'],
+    ['Toda a rede', 'Município ou grupo educacional', 'Visibilidade completa de alunos, professores, turmas e escolas: um painel vivo da construção de habilidades e da redução sistêmica dos gaps.', '<b>Toda a rede</b>']
+  ];
+  const gs = document.getElementById('gs'), tabs = [...gs.querySelectorAll('.gs-step')], txt = gs.querySelector('.gs-txt .in');
+  const scs = [...map.querySelectorAll('.sc')];
+  let lv = -1, timer = null;
+  const setLv = (n, first) => {
+    if (n === lv) return; lv = n;
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); });
+    // reinicia a barra de progresso
+    const put = () => { document.getElementById('gsEb').textContent = L[n][0]; document.getElementById('gsT').textContent = L[n][1]; document.getElementById('gsP').textContent = L[n][2]; txt.classList.remove('out'); };
+    if (first || still) put(); else { txt.classList.add('out'); setTimeout(put, 260); }
+    document.getElementById('gsCrumb').innerHTML = L[n][3];
+    scs.forEach((g, s) => {
+      g.classList.toggle('dim', n < 3 && s !== FS);
+      g.querySelectorAll('.cl').forEach((c, ci) => c.classList.toggle('dim', n < 2 && s === FS && ci !== FC));
+    });
+    map.querySelectorAll('circle.d').forEach(d => d.classList.toggle('dim', n === 0 && d !== focusDot));
+    ring.setAttribute('opacity', n <= 1 ? 1 : 0); tag.setAttribute('opacity', n === 0 ? 1 : 0);
+    const vb = VB[n].join(' ');
+    if (window.gsap && !still && !first) gsap.to(map, { attr: { viewBox: vb }, duration: 1.3, ease: 'power3.inOut' }); else map.setAttribute('viewBox', vb);
+  };
+  setLv(0, true);
+  const stop = () => { clearInterval(timer); timer = null; gs.classList.remove('auto'); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { stop(); setLv(i); });
+    t.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); stop(); const j = (lv + k + 4) % 4; setLv(j); tabs[j].focus(); } });
+  });
+  if (!still) onView(gs, () => { gs.classList.add('auto'); timer = setInterval(() => setLv((lv + 1) % 4), 6000); }, .45);
+
+  /* ===== Painel vivo ===== */
+  const A = [38, 44, 51, 57, 63], E = [72, 78, 82, 85, 87];
+  const GS = [58, 47, 41, 35, 29], GK = [6, 6, 5, 5, 4];
+  const HF = [[0,0,1,0,1,0],[0,1,1,0,2,1],[1,1,2,1,2,0],[0,1,2,2,1,1],[1,2,2,2,1,2]];
+  const HR = ['5º A', '5º B', '9º A', '9º B', '3ª A'];
+  let hs = 3; const hw = HF.map(r => r.map(() => (hs = (hs * 48271) % 2147483647) / 2147483647));
+  const hAt = (r, c, k) => Math.min(2, HF[r][c] + Math.round((4 - k) * hw[r][c] * .55));
+  /* linha */
+  const ln = document.getElementById('ln');
+  const X = i => 40 + i * 60, Y = v => 150 - v * 140 / 80;
+  let h = '<g class="ln-grid">'; for (let v = 0; v <= 80; v += 10) h += `<line x1="28" x2="292" y1="${Y(v)}" y2="${Y(v)}"/>`; h += '</g><g class="ln-ax">';
+  for (let v = 0; v <= 80; v += 10) h += `<text x="20" y="${Y(v) + 3}" text-anchor="end">${v}</text>`;
+  for (let i = 0; i < 5; i++) h += `<text x="${X(i)}" y="166" text-anchor="middle">${i + 1}</text>`;
+  h += `</g><path class="ln-path" d="M${A.map((v, i) => X(i) + ' ' + Y(v)).join(' L')}"/>`;
+  A.forEach((v, i) => h += `<circle class="ln-pt" cx="${X(i)}" cy="${Y(v)}" r="4.5" data-tip="Avaliação ${i + 1}: ${v}% com aprendizagem adequada"/><text class="ln-lab" x="${X(i)}" y="${Y(v) - 10}">${v}</text>`);
+  ln.innerHTML = h;
+  const path = ln.querySelector('.ln-path'), len = path.getTotalLength(), pts = [...ln.querySelectorAll('.ln-pt')], labs = [...ln.querySelectorAll('.ln-lab')];
+  const segL = [0]; for (let i = 1; i < 5; i++) segL.push(segL[i - 1] + Math.hypot(X(i) - X(i - 1), Y(A[i]) - Y(A[i - 1])));
+  path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+  /* barras */
+  const hb = document.getElementById('hb');
+  hb.innerHTML = [4, 3, 2, 1, 0].map(i => `<div><span>${i + 1}</span><span class="tr"><i data-s="${i}"></i><b></b></span></div>`).join('');
+  /* mapa de habilidades */
+  const hm = document.getElementById('hm');
+  hm.innerHTML = '<span></span>' + [1, 2, 3, 4, 5, 6].map(n => `<span>H${n}</span>`).join('') + HR.map((t, r) => `<span class="r">${t}</span>` + HF[r].map((_, c) => `<i data-r="${r}" data-c="${c}"></i>`).join('')).join('');
+  const cells = [...hm.querySelectorAll('i')], NM = ['Adequado', 'Básico', 'Crítico'];
+  const kA = document.getElementById('kA'), kG = document.getElementById('kG'), kE = document.getElementById('kE');
+  let cur = -1;
+  const show = k => {
+    const p = cur < 0 ? 0 : cur; cur = k;
+    path.style.strokeDashoffset = len - segL[k];
+    pts.forEach((c, i) => c.style.opacity = i <= k ? 1 : 0); labs.forEach((t, i) => t.style.opacity = i <= k ? 1 : 0);
+    hb.querySelectorAll('i').forEach(b => { const s = +b.dataset.s, v = GS[s] + (4 - k) * GK[s]; b.style.width = (v / 82 * 78) + '%'; b.dataset.tip = `Escola ${s + 1}: gap de ${v}%`; b.nextElementSibling.textContent = v; });
+    cells.forEach(c => { const r = +c.dataset.r, cc = +c.dataset.c, s = hAt(r, cc, k); c.dataset.s = s; c.dataset.tip = `${HR[r]} · H${cc + 1}: ${NM[s]}`; });
+    count(kA, A[p], A[k], 0, '%', 900); count(kG, 100 - A[p], 100 - A[k], 0, '%', 900); count(kE, E[p], E[k], 0, '%', 900);
+    document.getElementById('kAd').textContent = k ? `+${A[k] - A[0]} p.p. desde o diagnóstico` : 'diagnóstico';
+    document.getElementById('kGd').textContent = k ? `-${A[k] - A[0]} p.p. no ano` : 'ponto de partida';
+    document.getElementById('dbLive').textContent = `Avaliação ${k + 1} de 5`;
+    stepsEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  };
+  const stepsEl = document.getElementById('pvSteps');
+  stepsEl.innerHTML = A.map((_, i) => `<button type="button" aria-pressed="false" aria-label="Avaliação ${i + 1}">${i + 1}</button>`).join('');
+  const play = document.getElementById('pvPlay'), ico = document.getElementById('pvIco');
+  const PLAY = 'M4 2l10 6-10 6z', PAUSE = 'M3 2h4v12H3zM9 2h4v12H9z';
+  let pt = null;
+  const halt = () => { clearInterval(pt); pt = null; ico.setAttribute('d', PLAY); play.setAttribute('aria-label', 'Reproduzir evolução'); };
+  const run = () => { if (cur >= 4) show(0); ico.setAttribute('d', PAUSE); play.setAttribute('aria-label', 'Pausar'); pt = setInterval(() => { if (cur >= 4) return halt(); show(cur + 1); }, 1700); };
+  play.addEventListener('click', () => pt ? halt() : run());
+  stepsEl.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { halt(); show(i); }));
+  if (still) show(4); else { show(0); onView(document.getElementById('mon'), () => setTimeout(run, 500), .35); }
+  /* dicas */
+  const db = document.getElementById('db'), tip = document.getElementById('dbTip');
+  db.addEventListener('pointerover', e => { const t = e.target.closest('[data-tip]'); if (!t) return tip.classList.remove('on'); const r = t.getBoundingClientRect(), R = db.getBoundingClientRect(); tip.textContent = t.dataset.tip; tip.style.left = (r.left + r.width / 2 - R.left) + 'px'; tip.style.top = (r.top - R.top) + 'px'; tip.classList.add('on'); });
+  db.addEventListener('pointerleave', () => tip.classList.remove('on'));
+  if (window.gsap && window.ScrollTrigger && !still && matchMedia('(min-width: 761px)').matches) {
+    gsap.fromTo('.mon-frame', { rotateX: 16, scale: .92, y: 30 }, { rotateX: 0, scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '#mon', start: 'top 98%', end: 'top 30%', scrub: .5 } });
+  }
+
+  /* ===== Ofertas ===== */
+  const seg = document.querySelector('.of-seg'), sb = [...seg.querySelectorAll('button')], pill = seg.querySelector('.pill');
+  const track = document.getElementById('ofTrack'), cards = [...track.children];
+  const mobile = () => matchMedia('(max-width: 900px)').matches;
+  let oi = 1;
+  const movePill = () => { const b = sb[oi]; pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 5}px)`; };
+  const pick = (i, scroll) => {
+    oi = i; sb.forEach((b, j) => b.setAttribute('aria-selected', j === i)); cards.forEach((c, j) => c.classList.toggle('on', j === i)); movePill();
+    if (scroll && mobile()) track.scrollTo({ left: cards[i].offsetLeft - (track.clientWidth - cards[i].offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+  };
+  sb.forEach((b, i) => b.addEventListener('click', () => pick(i, true)));
+  cards.forEach((c, i) => c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !mobile()) pick(i); }));
+  let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { if (!mobile()) return; const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9; cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); if (best !== oi) pick(best); }, 90); }, { passive: true });
+  addEventListener('resize', movePill);
+  document.fonts && document.fonts.ready.then(movePill);
+  pick(1); requestAnimationFrame(() => pick(1, true));
+  /* tabela comparativa */
+  const F = [['Elaboração automática e correção pelo sistema', 0], ['Aplicação em vários momentos do ano', 0], ['Questões que revelam a origem das dificuldades', 0], ['Relatórios por estudante, turma, escola e rede', 0], ['Criação das jornadas personalizadas', 1], ['Reaplicação das avaliações ao longo do ano', 1], ['Painel de gestão com acesso para cada nível da rede', 1], ['Curso de formação de professores multiplicadores', 2], ['Aprofundamento no uso do sistema', 2], ['Estratégias de acompanhamento, engajamento e aprendizagem', 2]];
+  const yes = '<svg aria-label="incluído"><use href="#ck"/></svg>';
+  document.getElementById('cmp').innerHTML = '<thead><tr><th>Recurso</th><th>Light</th><th>Gold</th><th>Master</th></tr></thead><tbody>' + F.map(([f, n]) => `<tr><td>${f}</td>${[0, 1, 2].map(p => p >= n ? `<td>${yes}</td>` : '<td class="no" aria-label="não incluído">–</td>').join('')}</tr>`).join('') + '</tbody>';
+  if (window.gsap && window.ScrollTrigger && !still) {
+    [['.fz-c', '.fz-flow'], ['.of', '#ofTrack'], ['.gs-step', '.gs-steps'], ['.kpi', '.db-kpis']].forEach(([sel, tr]) =>
+      gsap.from(sel, { y: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1, clearProps: 'transform,opacity', scrollTrigger: { trigger: tr, start: 'top 88%', once: true } }));
+  }
+}
+</script>
+</body>
+</html>
