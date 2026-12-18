@@ -193,10 +193,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(242,241,236,.62);-webkit
 .pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(247,181,46,.7);animation:wpulse 2s ease-out infinite}
 @keyframes wpulse{0%{box-shadow:0 0 0 0 rgba(247,181,46,.7)}100%{box-shadow:0 0 0 18px rgba(247,181,46,0)}}
 @media(prefers-reduced-motion:reduce){.mglow,.pulse::after{animation:none}}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer{padding:28px max(5vw,16px) 100px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 footer a{color:var(--mute);text-decoration:none}
 footer a:hover{text-decoration:underline}
+.brands{display:flex;align-items:center;gap:22px}
+.fap{display:flex;padding-left:22px;border-left:1px solid var(--line);transition:opacity .3s}
+.fap img{height:46px;width:auto}
+.fap:hover{opacity:.75}
 .sig{font-size:13px;line-height:1.3;color:var(--mute)}
 .float{position:fixed;right:18px;bottom:18px;z-index:30;height:60px;min-width:60px;padding:0 16px;border-radius:999px;background:var(--y);color:#000;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:wpulse 2.2s ease-out infinite}
 .flabel{max-width:0;overflow:hidden;white-space:nowrap;font-weight:600;font-size:15px;transition:max-width .5s ease}
@@ -856,7 +860,10 @@ footer a:hover{text-decoration:underline}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#topo"><img src="assets/brand/logo-positivo.svg" alt="iLLuma" width="96" height="31" style="height:31px;width:auto"></a>
+    <div class="brands">
+      <a class="logo" href="#topo"><img src="assets/brand/logo-positivo.svg" alt="iLLuma" width="96" height="31" style="height:31px;width:auto"></a>
+      <a class="fap" href="http://www.fapemig.br/pt/" target="_blank" rel="noopener" aria-label="FAPEMIG (abre o site oficial em nova aba)"><img src="assets/img/fapemig.webp" alt="FAPEMIG" width="197" height="160"></a>
+    </div>
     <span class="sig">A inteligência que ilumina a aprendizagem</span>
     <a id="mail" href="#">contato por e-mail</a>
     <span>© 2026 iLLuma</span>
@@ -872,7 +879,7 @@ footer a:hover{text-decoration:underline}
 <script>
 {
   /* Contatos: preencher antes de publicar */
-  const WHATSAPP = '';  // só números, com DDI e DDD. Ex.: 5531999999999
+  const WHATSAPP = '5531983299293';  // só números, com DDI e DDD. Ex.: 5531999999999
   const EMAIL = '';     // ex.: contato@dominio.com.br
   const msg = encodeURIComponent('Olá! Vim pelo site da iLLuma e gostaria de saber mais.');
   document.querySelectorAll('a.wa').forEach(a => { const m2 = a.dataset.plan ? encodeURIComponent('Olá! Vim pelo site da iLLuma e tenho interesse na oferta ' + a.dataset.plan + '.') : msg; a.href = WHATSAPP ? 'https://wa.me/' + WHATSAPP + '?text=' + m2 : '#contato'; if (!WHATSAPP) a.removeAttribute('target'); });
